@@ -1,206 +1,666 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Gem Match Saga</title>
+    <meta name="description" content="Gem Match Saga - The ultimate match-3 puzzle game! Match gems, unlock achievements, and dominate the world rankings.">
+    <meta name="keywords" content="gem match saga, match-3, puzzle game, mobile game, match gems">
+    <meta name="author" content="Gem Match Saga">
+    <meta property="og:title" content="Gem Match Saga - The Ultimate Match-3 Puzzle Game">
+    <meta property="og:description" content="Match colorful gems, create explosive combos, and climb the world rankings.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/logo.png">
+    <title>Gem Match Saga - The Ultimate Match-3 Puzzle Game</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        .header {
-            text-align: center;
-            padding: 20px;
-            background-color: #fff;
-            border-bottom: 1px solid #dee2e6;
+
+        :root {
+            --primary-color: #673AB7;
+            --secondary-color: #9C27B0;
+            --accent-color: #FFD700;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         }
-        .header img.logo {
-            max-width: 150px; /* Adjust size as needed */
-            margin-bottom: 10px;
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
         }
-        .lang-nav {
-            text-align: center;
-            padding: 10px;
-            background-color: #e9ecef;
-            border-bottom: 1px solid #dee2e6;
-            position: sticky;
+
+        /* Header */
+        header {
+            background: var(--gradient-bg);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
             top: 0;
             z-index: 1000;
-        }
-        .lang-nav a {
-            margin: 0 10px;
-            color: #007bff;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .container {
-            max-width: 800px;
-            margin: 30px auto;
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        h1, h2, h3 {
-            color: #212529;
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        h1 {
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-nav img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+        }
+
+        .logo-nav h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-hero);
+            padding: 150px 2rem 100px;
             text-align: center;
-            border-bottom: 2px solid #dee2e6;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
         }
-        strong {
-            color: #495057;
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" fill-opacity="0.1"/></svg>') no-repeat bottom;
+            background-size: cover;
         }
-        ul {
-            padding-left: 20px;
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
-        li {
-            margin-bottom: 10px;
+
+        .hero img {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
         }
-        .footer {
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary {
+            background: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .features-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
             text-align: center;
-            margin-top: 30px;
-            font-size: 0.9em;
-            color: #6c757d;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
         }
-        section {
-            padding-top: 40px; /* Offset for sticky nav */
-            margin-top: -40px;
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* Game Modes Section */
+        .game-modes {
+            padding: 5rem 2rem;
+            background: var(--gradient-bg);
+            color: var(--text-light);
+        }
+
+        .game-modes-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-modes h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .mode-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .mode-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Download Section */
+        .download {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .download p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .download-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            height: 60px;
+            transition: transform 0.3s;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        .badge-link.coming-soon {
+            opacity: 0.6;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .badge-link.coming-soon:hover .badge {
+            transform: none;
+        }
+
+        .badge-link.coming-soon::after {
+            content: 'Coming Soon';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFD700;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: var(--text-light);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .features h2, .game-modes h2, .download h2 {
+                font-size: 2rem;
+            }
+
+            .logo-nav h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
         }
     </style>
 </head>
 <body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo-nav">
+                <img src="assets/images/logo.png" alt="Gem Match Saga Logo">
+                <h1>Gem Match Saga</h1>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#modes">Game Modes</a></li>
+                <li><a href="#download">Download</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+            </ul>
+            <button class="menu-toggle">☰</button>
+        </nav>
+    </header>
 
-    <div class="header">
-        <!-- Optional: Add your game logo here -->
-        <!-- <img src="your-logo-url.png" alt="Gem Match Saga Logo" class="logo"> -->
-        <h2>Gem Match Saga</h2>
-    </div>
-
-    <nav class="lang-nav">
-        <a href="#en">English</a> |
-        <a href="#es">Español</a> |
-        <a href="#pt">Português</a> |
-        <a href="#it">Italiano</a> |
-        <a href="#ru">Русский</a> |
-        <a href="#zh">中文</a>
-    </nav>
-
-    <div class="container">
-
-        <!-- English Section -->
-        <section id="en">
-            <h1>Privacy Policy</h1>
-            <p><strong>Last Updated:</strong> 14-OCT-2025</p>
-            <p>Thank you for playing Gem Match Saga ("the Game"). This Privacy Policy describes how your personal information is collected, used, and shared when you play our game.</p>
-            <h2>1. Information We Collect</h2>
-            <ul><li><strong>Account Information:</strong> When you sign in with Google, we receive your name, email, and profile picture. For guest players, we use an anonymous Firebase ID.</li><li><strong>Gameplay Data:</strong> Your scores, achievements, and progress.</li><li><strong>Device Information:</strong> Device identifiers (like Advertising ID) for ad serving via Google AdMob.</li><li><strong>Transaction Information:</strong> We receive confirmation of in-app purchases from Google Play, but not your payment details.</li></ul>
-            <h2>2. How We Use Your Information</h2>
-            <p>To provide game features, authenticate your account, display you on leaderboards, show ads, and process purchases.</p>
-            <h2>3. Data Sharing</h2>
-            <p>We share data with Google for services like Firebase (database, auth), AdMob (ads), and Google Play (billing).</p>
-            <h2>4. Data Deletion</h2>
-            <p>To request the deletion of your data, please email <strong>srsadevelopment@gmail.com</strong> with the subject "Data Deletion Request".</p>
-            <h2>5. Contact Us</h2>
-            <p>If you have questions, contact us at: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <!-- Spanish Section -->
-        <section id="es">
-            <h1>Política de Privacidad</h1>
-            <p><strong>Última actualización:</strong> 14-OCT-2025</p>
-            <p>Gracias por jugar a Gem Match Saga ("el Juego"). Esta Política de Privacidad describe cómo se recopila, usa y comparte tu información personal cuando juegas.</p>
-            <h2>1. Información que Recopilamos</h2>
-            <ul><li><strong>Información de la Cuenta:</strong> Al iniciar sesión con Google, recibimos tu nombre, email y foto de perfil. Para jugadores invitados, usamos un ID anónimo de Firebase.</li><li><strong>Datos de Juego:</strong> Tus puntuaciones, logros y progreso.</li><li><strong>Información del Dispositivo:</strong> Identificadores de dispositivo (como el ID de Publicidad) para mostrar anuncios a través de Google AdMob.</li><li><strong>Información de Transacciones:</strong> Recibimos confirmación de las compras en la aplicación de Google Play, pero no tus datos de pago.</li></ul>
-            <h2>2. Cómo Usamos Tu Información</h2>
-            <p>Para proporcionar las funciones del juego, autenticar tu cuenta, mostrarte en las clasificaciones, mostrar anuncios y procesar compras.</p>
-            <h2>3. Intercambio de Datos</h2>
-            <p>Compartimos datos con Google para servicios como Firebase (base de datos, autenticación), AdMob (anuncios) y Google Play (facturación).</p>
-            <h2>4. Eliminación de Datos</h2>
-            <p>Para solicitar la eliminación de tus datos, envía un correo electrónico a <strong>srsadevelopment@gmail.com</strong> con el asunto "Solicitud de Eliminación de Datos".</p>
-            <h2>5. Contáctanos</h2>
-            <p>Si tienes preguntas, contáctanos en: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <!-- Portuguese Section -->
-        <section id="pt">
-            <h1>Política de Privacidade</h1>
-            <p><strong>Última atualização:</strong> 14-OCT-2025</p>
-            <p>Obrigado por jogar Gem Match Saga ("o Jogo"). Esta Política de Privacidade descreve como suas informações pessoais são coletadas, usadas e compartilhadas quando você joga.</p>
-            <h2>1. Informações que Coletamos</h2>
-            <ul><li><strong>Informações da Conta:</strong> Ao fazer login com o Google, recebemos seu nome, e-mail e foto de perfil. Para jogadores convidados, usamos um ID anônimo do Firebase.</li><li><strong>Dados de Jogo:</strong> Suas pontuações, conquistas e progresso.</li><li><strong>Informações do Dispositivo:</strong> Identificadores de dispositivo (como o ID de Publicidade) para veicular anúncios via Google AdMob.</li><li><strong>Informações de Transação:</strong> Recebemos a confirmação de compras no aplicativo do Google Play, mas não seus detalhes de pagamento.</li></ul>
-            <h2>2. Como Usamos Suas Informações</h2>
-            <p>Para fornecer funcionalidades do jogo, autenticar sua conta, exibi-lo nos placares, mostrar anúncios e processar compras.</p>
-            <h2>3. Compartilhamento de Dados</h2>
-            <p>Compartilhamos dados com o Google para serviços como Firebase (banco de dados, autenticação), AdMob (anúncios) e Google Play (faturamento).</p>
-            <h2>4. Exclusão de Dados</h2>
-            <p>Para solicitar a exclusão de seus dados, envie um e-mail para <strong>srsadevelopment@gmail.com</strong> com o assunto "Solicitação de Exclusão de Dados".</p>
-            <h2>5. Contate-Nos</h2>
-            <p>Se tiver dúvidas, entre em contato conosco em: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <!-- Italian Section -->
-        <section id="it">
-            <h1>Informativa sulla Privacy</h1>
-            <p><strong>Ultimo aggiornamento:</strong> 14-OCT-2025</p>
-            <p>Grazie per aver giocato a Gem Match Saga ("il Gioco"). Questa Informativa sulla Privacy descrive come le tue informazioni personali vengono raccolte, utilizzate e condivise quando giochi.</p>
-            <h2>1. Informazioni che Raccogliamo</h2>
-            <ul><li><strong>Informazioni sull'Account:</strong> Quando accedi con Google, riceviamo il tuo nome, email e immagine del profilo. Per i giocatori ospiti, usiamo un ID anonimo di Firebase.</li><li><strong>Dati di Gioco:</strong> I tuoi punteggi, obiettivi e progressi.</li><li><strong>Informazioni sul Dispositivo:</strong> Identificatori del dispositivo (come l'ID Pubblicitario) per la pubblicazione di annunci tramite Google AdMob.</li><li><strong>Informazioni sulle Transazioni:</strong> Riceviamo la conferma degli acquisti in-app da Google Play, ma non i tuoi dati di pagamento.</li></ul>
-            <h2>2. Come Utilizziamo le Tue Informazioni</h2>
-            <p>Per fornire le funzionalità del gioco, autenticare il tuo account, mostrarti nelle classifiche, visualizzare annunci e processare gli acquisti.</p>
-            <h2>3. Condivisione dei Dati</h2>
-            <p>Condividiamo i dati con Google per servizi come Firebase (database, autenticazione), AdMob (annunci) e Google Play (fatturazione).</p>
-            <h2>4. Cancellazione dei Dati</h2>
-            <p>Per richiedere la cancellazione dei tuoi dati, invia un'email a <strong>srsadevelopment@gmail.com</strong> con oggetto "Richiesta di Cancellazione Dati".</p>
-            <h2>5. Contattaci</h2>
-            <p>Se hai domande, contattaci a: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <!-- Russian Section -->
-        <section id="ru">
-            <h1>Политика Конфиденциальности</h1>
-            <p><strong>Последнее обновление:</strong> 14-OCT-2025</p>
-            <p>Спасибо, что играете в Gem Match Saga ("Игра"). Настоящая Политика Конфиденциальности описывает, как собирается, используется и передается ваша личная информация, когда вы играете.</p>
-            <h2>1. Информация, которую мы собираем</h2>
-            <ul><li><strong>Информация об учетной записи:</strong> При входе через Google мы получаем ваше имя, адрес электронной почты и изображение профиля. Для гостевых игроков мы используем анонимный идентификатор Firebase.</li><li><strong>Игровые данные:</strong> Ваши очки, достижения и прогресс.</li><li><strong>Информация об устройстве:</strong> Идентификаторы устройства (например, рекламный идентификатор) для показа рекламы через Google AdMob.</li><li><strong>Информация о транзакциях:</strong> Мы получаем подтверждение о покупках в приложении от Google Play, но не ваши платежные данные.</li></ul>
-            <h2>2. Как мы используем вашу информацию</h2>
-            <p>Для обеспечения функций игры, аутентификации вашей учетной записи, отображения вас в таблицах лидеров, показа рекламы и обработки покупок.</p>
-            <h2>3. Передача данных</h2>
-            <p>Мы передаем данные Google для таких сервисов, как Firebase (база данных, аутентификация), AdMob (реклама) и Google Play (платежи).</p>
-            <h2>4. Удаление данных</h2>
-            <p>Чтобы запросить удаление ваших данных, отправьте электронное письмо по адресу <strong>srsadevelopment@gmail.com</strong> с темой "Запрос на удаление данных".</p>
-            <h2>5. Свяжитесь с нами</h2>
-            <p>Если у вас есть вопросы, свяжитесь с нами по адресу: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <!-- Chinese Section -->
-        <section id="zh">
-            <h1>隐私政策</h1>
-            <p><strong>最后更新:</strong> 14-OCT-2025</p>
-            <p>感谢您玩 Gem Match Saga ("本游戏")。本隐私政策描述了您在玩游戏时，我们如何收集、使用和分享您的个人信息。</p>
-            <h2>1. 我们收集的信息</h2>
-            <ul><li><strong>账户信息:</strong> 当您使用Google登录时，我们会收到您的姓名、电子邮件和个人资料图片。对于访客玩家，我们使用匿名的Firebase ID。</li><li><strong>游戏数据:</strong> 您的分数、成就和进度。</li><li><strong>设备信息:</strong> 设备标识符（如广告ID），用于通过Google AdMob投放广告。</li><li><strong>交易信息:</strong> 我们会从Google Play收到应用内购买的确认信息，但不会收到您的付款详情。</li></ul>
-            <h2>2. 我们如何使用您的信息</h2>
-            <p>用于提供游戏功能、验证您的帐户、在排行榜上显示您、展示广告以及处理购买。</p>
-            <h2>3. 数据共享</h2>
-            <p>我们与Google共享数据，以使用Firebase（数据库、身份验证）、AdMob（广告）和Google Play（计费）等服务。</p>
-            <h2>4. 数据删除</h2>
-            <p>要请求删除您的数据，请发送电子邮件至 <strong>srsadevelopment@gmail.com</strong>，主题为“数据删除请求”。</p>
-            <h2>5. 联系我们</h2>
-            <p>如果您有任何疑问，请通过以下方式与我们联系: <strong>srsadevelopment@gmail.com</strong></p>
-        </section>
-
-        <div class="footer">
-            <p>&copy; 2025 Gem Match Saga</p>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in-up">
+            <img src="assets/images/logo.png" alt="Gem Match Saga">
+            <h2>Gem Match Saga</h2>
+            <p>The ultimate match-3 puzzle game with RPG adventure!</p>
+            <div class="cta-buttons">
+                <a href="#download" class="btn btn-primary">
+                    <span>📱</span> Download Now
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <span>🎮</span> Learn More
+                </a>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="features-content">
+            <h2>Amazing Features</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>RPG Progression</h3>
+                    <p>Level up, earn stat points, and customize attributes like Health, Damage, Critical Chance, Vampirism, and Armor.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Multiplayer Combat</h3>
+                    <p>Challenge players worldwide in Annihilation mode. Your combos become devastating attacks.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">👹</div>
+                    <h3>Boss Mode</h3>
+                    <p>Face powerful bosses with massive health. Perfect for testing your build and practicing combos.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🎒</div>
+                    <h3>Strategic Inventory</h3>
+                    <p>Capture special gems like bombs and lightning. Use them at the perfect moment to turn the tide of battle.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Achievements & Rankings</h3>
+                    <p>Unlock 23 unique achievements and compete on the global leaderboard. Prove you're the best.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">💎</div>
+                    <h3>Customization</h3>
+                    <p>Purchase exclusive titles, avatar frames, and boosters to stand out and dominate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modes Section -->
+    <section id="modes" class="game-modes">
+        <div class="game-modes-content">
+            <h2>Game Modes</h2>
+            <div class="modes-grid">
+                <div class="mode-card fade-in-up">
+                    <h3>🎯 Adventure Mode</h3>
+                    <p>Play solo, improve your skills, and level up. Each game makes you stronger with stat points and rewards.</p>
+                </div>
+                <div class="mode-card fade-in-up">
+                    <h3>⚡ Annihilation Mode</h3>
+                    <p>Real-time PvP combat. Each match and combo reduces your opponent's health. Only the best strategist survives!</p>
+                </div>
+                <div class="mode-card fade-in-up">
+                    <h3>🤝 Private Rooms</h3>
+                    <p>Create rooms with 6-digit codes and play with friends. Compete for the best score or in battle mode.</p>
+                </div>
+                <div class="mode-card fade-in-up">
+                    <h3>👑 Boss Mode</h3>
+                    <p>Face epic bosses with massive health. Test different builds and perfect your devastating combos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <h2>Download Gem Match Saga Now!</h2>
+        <p>Available on multiple platforms. Start your adventure today!</p>
+        <div class="download-badges">
+            <a href="https://play.google.com/store/apps/details?id=com.srsadevelopment.gem_match_saga&hl=en-US" target="_blank" class="badge-link">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' rx='5' fill='%23000000'/%3E%3Ctext x='50%25' y='35%25' fill='%23ffffff' font-family='Arial' font-size='12' text-anchor='middle'%3EGet it on%3C/text%3E%3Ctext x='50%25' y='65%25' fill='%23ffffff' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EGoogle Play%3C/text%3E%3C/svg%3E" alt="Get it on Google Play" class="badge">
+            </a>
+            <a href="javascript:void(0)" class="badge-link coming-soon">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' rx='5' fill='%23000000'/%3E%3Ctext x='50%25' y='35%25' fill='%23ffffff' font-family='Arial' font-size='12' text-anchor='middle'%3EDownload on the%3C/text%3E%3Ctext x='50%25' y='65%25' fill='%23ffffff' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EApp Store%3C/text%3E%3C/svg%3E" alt="App Store - Coming Soon" class="badge">
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Gem Match Saga</h3>
+                <p>The most exciting match-3 puzzle game with RPG elements and multiplayer combat.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                    <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#modes">Game Modes</a>
+                <a href="#download">Download</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">FAQ</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="mailto:srsadevelopment@gmail.com">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Available Languages</h3>
+                <p>🌍 English, Español, Português, Italiano, Русский, 中文</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Gem Match Saga. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(103, 58, 183, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                header.style.backdropFilter = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
 </body>
 </html>
